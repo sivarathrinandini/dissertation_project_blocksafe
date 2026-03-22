@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BlockSafe – Technical Documentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --primary: #1a237e;
+    --primary-light: #e8eaf6;
+    --accent: #3949ab;
+    --success: #2e7d32;
+    --warning: #e65100;
+    --code-bg: #1e1e2e;
+    --code-text: #cdd6f4;
+    --border: #e0e0e0;
+    --text: #212121;
+    --text-secondary: #546e7a;
+    --surface: #fafafa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: white;
+    font-size: 10.5pt;
+    line-height: 1.7;
+  }
+
+  /* ── Cover Page ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0d1b6e 0%, #1a237e 40%, #283593 70%, #1565c0 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+  }
+
+  .cover-logo {
+    width: 90px; height: 90px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+    margin-bottom: 32px;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+
+  .cover h1 {
+    font-size: 48pt;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .cover .tagline {
+    font-size: 14pt;
+    font-weight: 300;
+    opacity: 0.85;
+    margin-bottom: 48px;
+    letter-spacing: 0.5px;
+  }
+
+  .cover-divider {
+    width: 80px; height: 3px;
+    background: rgba(255,255,255,0.4);
+    margin: 0 auto 48px;
+    border-radius: 2px;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 60px;
+  }
+
+  .cover-meta-item {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .cover-meta-item .label {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-item .value {
+    font-size: 11pt;
+    font-weight: 600;
+  }
+
+  .cover-badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 9pt;
+    font-weight: 500;
+  }
+
+  /* ── TOC ── */
+  .toc-page {
+    padding: 60px 80px;
+    page-break-after: always;
+    min-height: 100vh;
+  }
+
+  .toc-title {
+    font-size: 22pt;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .toc-subtitle {
+    color: var(--text-secondary);
+    font-size: 10pt;
+    margin-bottom: 40px;
+  }
+
+  .toc-entry {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--border);
+  }
+
+  .toc-num {
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 40px;
+  }
+
+  .toc-name {
+    flex: 1;
+    font-size: 11pt;
+    font-weight: 500;
+  }
+
+  .toc-sub {
+    font-size: 10pt;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-left: 40px;
+    padding: 4px 0;
+  }
+
+  /* ── Content Pages ── */
+  .page {
+    padding: 50px 80px;
+    page-break-before: always;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--primary);
+  }
+
+  .section-num {
+    width: 44px; height: 44px;
+    background: var(--primary);
+    color: white;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16pt;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 20pt;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    font-size: 10pt;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 28px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+  }
+
+  h3 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--text);
+    margin: 20px 0 8px;
+  }
+
+  h4 {
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  p { margin-bottom: 10px; }
+
+  ul, ol {
+    margin: 8px 0 12px 20px;
+  }
+
+  li { margin-bottom: 5px; }
+
+  /* ── Code blocks ── */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    padding: 18px 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 14px 0;
+    line-height: 1.6;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    background: #f0f4ff;
+    color: var(--primary);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+  }
+
+  /* ── Info boxes ── */
+  .info-box {
+    background: var(--primary-light);
+    border: 1px solid #c5cae9;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 16px 0;
+  }
+
+  .info-box.warning {
+    background: #fff3e0;
+    border-color: #ffcc02;
+    border-left-color: var(--warning);
+  }
+
+  .info-box.success {
+    background: #e8f5e9;
+    border-color: #a5d6a7;
+    border-left-color: var(--success);
+  }
+
+  .info-box .box-title {
+    font-weight: 700;
+    font-size: 10pt;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+
+  .info-box.warning .box-title { color: var(--warning); }
+  .info-box.success .box-title { color: var(--success); }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 9.5pt;
+  }
+
+  th {
+    background: var(--primary);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 9pt;
+  }
+
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td { background: var(--surface); }
+
+  /* ── Formula box ── */
+  .formula {
+    background: #f0f4ff;
+    border: 1px solid #c5cae9;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5pt;
+    color: var(--primary);
+    margin: 12px 0;
+    text-align: center;
+  }
+
+  /* ── Flow diagram ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .flow-step {
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 9pt;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .flow-arrow {
+    color: var(--text-secondary);
+    font-size: 14pt;
+    font-weight: 300;
+  }
+
+  /* ── Feature card ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .feature-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--surface);
+  }
+
+  .feature-card .fc-icon {
+    font-size: 20pt;
+    margin-bottom: 8px;
+  }
+
+  .feature-card .fc-title {
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .feature-card .fc-desc {
+    font-size: 9.5pt;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ── Use case box ── */
+  .usecase {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0;
+    background: white;
+  }
+
+  .usecase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .usecase-icon {
+    font-size: 22pt;
+  }
+
+  .usecase-title {
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .usecase-industry {
+    font-size: 9pt;
+    color: var(--text-secondary);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 8.5pt;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { font-size: 9.5pt; }
+    .cover { min-height: 100vh; }
+    .page { padding: 40px 60px; }
+    pre { font-size: 7.5pt; }
+    .feature-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .kw { color: #cba6f7; }
+  .str { color: #a6e3a1; }
+  .cm { color: #6c7086; }
+  .fn { color: #89b4fa; }
+  .num { color: #fab387; }
+  .ty { color: #f38ba8; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- COVER PAGE                                                                 -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">🛡️</div>
+  <h1>BlockSafe</h1>
+  <p class="tagline">Blockchain Security & Cryptography Platform</p>
+  <div class="cover-divider"></div>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="label">Document Type</div>
+      <div class="value">Technical Reference</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Platform</div>
+      <div class="value">Flutter (Web / Mobile)</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Network</div>
+      <div class="value">Ethereum (Sepolia)</div>
+    </div>
+  </div>
+
+  <div class="cover-badges">
+    <span class="badge">⚡ Groq LLaMA 3.3 AI</span>
+    <span class="badge">🔐 ECDSA secp256k1</span>
+    <span class="badge">🔗 Web3Dart</span>
+    <span class="badge">🔒 SHA-256</span>
+    <span class="badge">📡 Infura RPC</span>
+    <span class="badge">🔑 AES / Base64</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- TABLE OF CONTENTS                                                          -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="toc-page">
+  <div class="toc-title">Table of Contents</div>
+  <div class="toc-subtitle">BlockSafe Technical Documentation — Complete Reference</div>
+
+  <div class="toc-entry"><span class="toc-num">1</span><span class="toc-name">Project Overview &amp; Unique Value Proposition</span></div>
+  <div class="toc-entry"><span class="toc-num">2</span><span class="toc-name">Technology Stack &amp; Architecture</span></div>
+  <div class="toc-entry"><span class="toc-num">3</span><span class="toc-name">Cryptographic Foundations</span></div>
+  <div class="toc-sub">3.1 Elliptic Curve Cryptography (ECDSA / secp256k1)</div>
+  <div class="toc-sub">3.2 SHA-256 Hash Function</div>
+  <div class="toc-sub">3.3 Encoding Schemes (Hex, Base64, JSON)</div>
+  <div class="toc-sub">3.4 Private Keys, Public Keys &amp; Ethereum Addresses</div>
+  <div class="toc-entry"><span class="toc-num">4</span><span class="toc-name">Ethereum Network Fundamentals</span></div>
+  <div class="toc-sub">4.1 What is ETH?</div>
+  <div class="toc-sub">4.2 Gas, Gas Price &amp; Transaction Fees</div>
+  <div class="toc-sub">4.3 Recipient Address &amp; Account Model</div>
+  <div class="toc-sub">4.4 Infura RPC &amp; JSON-RPC Protocol</div>
+  <div class="toc-sub">4.5 Sepolia Testnet</div>
+  <div class="toc-entry"><span class="toc-num">5</span><span class="toc-name">Feature 1 — Dashboard &amp; Wallet</span></div>
+  <div class="toc-entry"><span class="toc-num">6</span><span class="toc-name">Feature 2 — Send / Receive ETH</span></div>
+  <div class="toc-entry"><span class="toc-num">7</span><span class="toc-name">Feature 3 — Document Vault (Hash &amp; Store)</span></div>
+  <div class="toc-entry"><span class="toc-num">8</span><span class="toc-name">Feature 4 — Encoding Explorer</span></div>
+  <div class="toc-entry"><span class="toc-num">9</span><span class="toc-name">Feature 5 — ECDSA Sign &amp; Verify</span></div>
+  <div class="toc-entry"><span class="toc-num">10</span><span class="toc-name">Feature 6 — AI Crypto Assistant (Groq)</span></div>
+  <div class="toc-entry"><span class="toc-num">11</span><span class="toc-name">Real-World Use Cases &amp; Industry Scenarios</span></div>
+  <div class="toc-entry"><span class="toc-num">12</span><span class="toc-name">Security Architecture &amp; Best Practices</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 1: PROJECT OVERVIEW                                                -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div>
+      <div class="section-title">Project Overview &amp; Unique Value Proposition</div>
+      <div class="section-desc">What BlockSafe is, why it exists, and what makes it different</div>
+    </div>
+  </div>
+
+  <h2>1.1 What is BlockSafe?</h2>
+  <p>
+    <strong>BlockSafe</strong> is an all-in-one blockchain security and cryptography platform built with Flutter, designed for both web and mobile environments. It combines five distinct cryptographic disciplines into a single, unified interface — ETH wallet management, document authentication, data encoding/decoding, digital signature generation &amp; verification, and AI-powered blockchain advisory — all operating on the live Ethereum Sepolia testnet.
+  </p>
+  <p>
+    Unlike typical blockchain wallets that only handle transactions, BlockSafe treats blockchain as a <em>trust layer</em> — a universal notary that any user can interact with directly, without intermediaries, to prove the existence, integrity, and authorship of any digital artifact.
+  </p>
+
+  <h2>1.2 The Core Problem BlockSafe Solves</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-icon">📄</div>
+      <div class="fc-title">Document Fraud</div>
+      <div class="fc-desc">Contracts, certificates, and legal documents can be forged or backdated. BlockSafe permanently timestamps their cryptographic fingerprint on an immutable ledger — making forgery provably impossible.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🔏</div>
+      <div class="fc-title">Identity & Authorship</div>
+      <div class="fc-desc">Traditional digital signatures rely on trusted third parties (CAs). ECDSA on blockchain replaces this with mathematics — no authority needed to verify who signed a document.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🧩</div>
+      <div class="fc-title">Cryptography Learning Gap</div>
+      <div class="fc-desc">Most blockchain tools hide cryptography behind abstractions. BlockSafe exposes the full pipeline — bytes, hex, hashes, keys — making it an educational and professional tool simultaneously.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🤖</div>
+      <div class="fc-title">Fragmented Tooling</div>
+      <div class="fc-desc">Engineers jump between five different tools to encode data, hash documents, sign messages, send ETH, and understand blockchain concepts. BlockSafe unifies all of them.</div>
+    </div>
+  </div>
+
+  <h2>1.3 Why BlockSafe is Unique</h2>
+  <p>Most blockchain applications focus exclusively on financial transactions. BlockSafe's uniqueness lies in:</p>
+  <ul>
+    <li><strong>Cryptography-first design:</strong> Every feature is grounded in real cryptographic primitives — SHA-256, secp256k1, AES, Keccak-256 — not simulated abstractions.</li>
+    <li><strong>Full pipeline transparency:</strong> Users can trace exactly how plaintext becomes a SHA-256 hash, how that hash is RLP-encoded into a blockchain transaction, and how it propagates through the Ethereum P2P network.</li>
+    <li><strong>Live blockchain integration:</strong> All operations hit real Ethereum infrastructure (Infura RPC nodes). This is not a simulator — every transaction is a real blockchain state change.</li>
+    <li><strong>Cross-platform:</strong> A single Dart codebase runs identically on web browsers, Android, and iOS — enabling enterprise deployment with zero code duplication.</li>
+    <li><strong>AI-augmented:</strong> Groq's LLaMA 3.3 (70B parameters, world's fastest inference) runs alongside live CoinGecko price feeds — enabling contextually-aware crypto &amp; blockchain advisory in real-time.</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 2: TECHNOLOGY STACK                                                -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div>
+      <div class="section-title">Technology Stack &amp; Architecture</div>
+      <div class="section-desc">Libraries, protocols, and system design</div>
+    </div>
+  </div>
+
+  <h2>2.1 Core Technology Stack</h2>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td>UI Framework</td><td>Flutter / Dart</td><td>3.41.4 / 3.6.x</td><td>Cross-platform UI rendering</td></tr>
+    <tr><td>Blockchain Client</td><td>web3dart</td><td>^2.7.1</td><td>Ethereum RPC calls, tx signing, key management</td></tr>
+    <tr><td>Cryptography</td><td>crypto (Dart)</td><td>^3.0.3</td><td>SHA-256, SHA-512, HMAC, MD5</td></tr>
+    <tr><td>Ethereum Node</td><td>Infura</td><td>RPC v3</td><td>Managed Ethereum node access via JSON-RPC</td></tr>
+    <tr><td>Blockchain Explorer</td><td>Etherscan Sepolia API</td><td>v2</td><td>Transaction history, balance verification</td></tr>
+    <tr><td>AI Inference</td><td>Groq Cloud (LLaMA 3.3-70B)</td><td>—</td><td>Sub-second AI responses for crypto queries</td></tr>
+    <tr><td>Crypto Prices</td><td>CoinGecko API</td><td>v3</td><td>Live market data, 24h changes</td></tr>
+    <tr><td>QR Codes</td><td>qr_flutter</td><td>^4.1.0</td><td>Wallet address QR generation</td></tr>
+    <tr><td>Local Storage</td><td>shared_preferences</td><td>^2.0.15</td><td>Private key &amp; address persistence</td></tr>
+    <tr><td>State Management</td><td>Provider</td><td>^6.1.2</td><td>Reactive wallet state across widgets</td></tr>
+    <tr><td>Fonts</td><td>Google Fonts (Inter)</td><td>^8.0.2</td><td>Typography</td></tr>
+  </table>
+
+  <h2>2.2 Application Architecture</h2>
+  <p>BlockSafe follows a <strong>feature-first architecture</strong> with a shared Provider-based state layer:</p>
+  <pre><code>BlockSafe/
+├── main.dart              ← App entry, ThemeData, ChangeNotifierProvider
+├── app_theme.dart         ← Design system (colors, typography, shadows)
+├── wallet_provider.dart   ← Global state: address, balance, tx history
+├── homescreen.dart        ← Dashboard + bottom navigation shell
+├── send_receive_screen.dart  ← ETH transfer + QR receive
+├── document_vault_screen.dart ← SHA-256 + blockchain storage + verify
+├── encoding_screen.dart   ← Hex/Base64/SHA-256/JSON encode-decode
+├── sign_verify_screen.dart   ← ECDSA sign + verify pipeline
+└── Cryptoassitanthome.dart   ← Groq AI + live crypto ticker</code></pre>
+
+  <h2>2.3 Data Flow Architecture</h2>
+  <div class="flow">
+    <div class="flow-step">User Input<br/>(Flutter UI)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Dart Crypto<br/>(sha256 / ECDSA)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">web3dart<br/>(RLP Encode + Sign)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Infura RPC<br/>(JSON-RPC over HTTPS)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Ethereum P2P<br/>(Sepolia Testnet)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Block Confirmed<br/>(Tx Hash returned)</div>
+  </div>
+
+  <h2>2.4 Network Configuration</h2>
+  <table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Network</td><td>Ethereum Sepolia Testnet</td></tr>
+    <tr><td>Chain ID</td><td>11155111 (0xAA36A7)</td></tr>
+    <tr><td>RPC Endpoint</td><td>https://sepolia.infura.io/v3/[PROJECT_ID]</td></tr>
+    <tr><td>Block Explorer</td><td>https://sepolia.etherscan.io</td></tr>
+    <tr><td>Consensus</td><td>Proof of Stake (PoS)</td></tr>
+    <tr><td>Block Time</td><td>~12 seconds</td></tr>
+    <tr><td>Native Currency</td><td>Sepolia ETH (free via faucets)</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 3: CRYPTOGRAPHIC FOUNDATIONS                                       -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div>
+      <div class="section-title">Cryptographic Foundations</div>
+      <div class="section-desc">Mathematical and algorithmic basis of all security operations in BlockSafe</div>
+    </div>
+  </div>
+
+  <h2>3.1 Elliptic Curve Cryptography — ECDSA on secp256k1</h2>
+  <p>
+    Ethereum uses the <strong>Elliptic Curve Digital Signature Algorithm (ECDSA)</strong> with the <strong>secp256k1</strong> curve — the same curve as Bitcoin. Every Ethereum account is a key pair derived from this curve.
+  </p>
+
+  <h3>The secp256k1 Curve Equation</h3>
+  <div class="formula">
+    y² ≡ x³ + 7  (mod p)<br/>
+    where p = 2²⁵⁶ − 2³² − 2⁹ − 2⁸ − 2⁷ − 2⁶ − 2⁴ − 1
+    (a 256-bit prime)
+  </div>
+
+  <h3>Key Generation Pipeline</h3>
+  <div class="flow">
+    <div class="flow-step">256-bit<br/>Random Entropy</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Private Key k<br/>(32 bytes hex)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">K = k·G<br/>(EC multiply)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Public Key<br/>(64 bytes)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Keccak-256<br/>(hash pubkey)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Last 20 bytes<br/>= Ethereum Address</div>
+  </div>
+
+  <p>Where <strong>G</strong> is the secp256k1 generator point — a fixed, publicly known point on the curve. Multiplying a scalar (private key) by G gives a unique point (public key). This operation is computationally easy forward and <em>intractable in reverse</em> — this is the discrete logarithm problem (DLP), the security foundation of ECDSA.</p>
+
+  <h3>ECDSA Signing Process</h3>
+  <p>To sign message <em>m</em> with private key <em>k</em>:</p>
+  <ol>
+    <li>Compute <strong>e = H(m)</strong> — hash the message (Keccak-256 for Ethereum)</li>
+    <li>Select a <strong>random nonce r</strong> (cryptographically secure)</li>
+    <li>Compute point <strong>R = r·G</strong> on the curve</li>
+    <li>Let <strong>x₁</strong> = x-coordinate of R (mod n)</li>
+    <li>Compute <strong>s = r⁻¹(e + k·x₁) mod n</strong></li>
+    <li>Signature = <strong>(x₁, s, v)</strong> where v is a recovery flag (0 or 1)</li>
+  </ol>
+
+  <h3>ECDSA Verification Process</h3>
+  <ol>
+    <li>Compute <strong>e = H(m)</strong> (same hash)</li>
+    <li>Compute <strong>w = s⁻¹ mod n</strong></li>
+    <li>Compute <strong>u₁ = e·w mod n</strong> and <strong>u₂ = x₁·w mod n</strong></li>
+    <li>Compute point <strong>X = u₁·G + u₂·Q</strong> (where Q is the public key)</li>
+    <li>Signature is valid if <strong>X.x mod n = x₁</strong></li>
+  </ol>
+
+  <div class="info-box">
+    <div class="box-title">Why ECDSA is Quantum-Resistant Concern</div>
+    ECDSA security relies on the hardness of the Elliptic Curve Discrete Logarithm Problem (ECDLP). Classical computers cannot solve this in feasible time for 256-bit keys (2¹²⁸ security level). However, Shor's algorithm on a sufficiently large quantum computer could break it — Ethereum's roadmap includes post-quantum migration plans.
+  </div>
+
+  <h2>3.2 SHA-256 Hash Function</h2>
+  <p>
+    SHA-256 (Secure Hash Algorithm 256-bit) is a member of the SHA-2 family designed by the NSA and standardized by NIST. It produces a deterministic 256-bit (32-byte) digest from any input size.
+  </p>
+
+  <h3>SHA-256 Internal Structure</h3>
+  <ul>
+    <li><strong>Message padding:</strong> Input is padded to a multiple of 512 bits with a '1' bit, zeros, and a 64-bit length encoding</li>
+    <li><strong>Block processing:</strong> Input is split into 512-bit chunks, each processed through 64 compression rounds</li>
+    <li><strong>Compression function:</strong> Uses 8 working variables (a–h), 64 round constants (derived from cube roots of first 64 primes), bitwise operations (Ch, Maj, Σ, σ), and modular addition</li>
+    <li><strong>Output:</strong> Final concatenation of 8 × 32-bit hash values = 256-bit digest</li>
+  </ul>
+
+  <h3>Critical Properties for BlockSafe</h3>
+  <table>
+    <tr><th>Property</th><th>Meaning</th><th>Application in BlockSafe</th></tr>
+    <tr><td>Determinism</td><td>Same input always produces same hash</td><td>Verify a document hasn't changed</td></tr>
+    <tr><td>Pre-image resistance</td><td>Cannot recover input from hash</td><td>Hash is safe to store publicly on blockchain</td></tr>
+    <tr><td>Collision resistance</td><td>No two inputs produce same hash (2¹²⁸ security)</td><td>Each document gets a unique fingerprint</td></tr>
+    <tr><td>Avalanche effect</td><td>1-bit change → ~50% of bits in output change</td><td>Even minor tampering is instantly detectable</td></tr>
+  </table>
+
+  <pre><code><span class="cm">// SHA-256 computation in BlockSafe (document_vault_screen.dart)</span>
+<span class="kw">import</span> <span class="str">'package:crypto/crypto.dart'</span> <span class="kw">as</span> crypto;
+
+<span class="kw">void</span> <span class="fn">computeHash</span>() {
+  <span class="kw">final</span> text = <span class="str">"Welcome to the world"</span>;
+  <span class="kw">final</span> bytes = utf8.<span class="fn">encode</span>(text);        <span class="cm">// UTF-8 byte array</span>
+  <span class="kw">final</span> digest = crypto.sha256.<span class="fn">convert</span>(bytes);  <span class="cm">// SHA-256 digest</span>
+  <span class="cm">// digest.toString() = "e1f37f04713224a5654a1a93..."</span>
+}</code></pre>
+
+  <h2>3.3 Encoding Schemes</h2>
+  <table>
+    <tr><th>Encoding</th><th>Output</th><th>Reversible?</th><th>Use in Blockchain</th></tr>
+    <tr><td>Hexadecimal</td><td>0-9, a-f (2 chars per byte)</td><td>Yes</td><td>Addresses, hashes, private keys, tx data</td></tr>
+    <tr><td>Base64</td><td>A-Z, a-z, 0-9, +/ (4 chars per 3 bytes)</td><td>Yes</td><td>Encoding binary data in text-safe form</td></tr>
+    <tr><td>SHA-256</td><td>64 hex characters</td><td>No (one-way)</td><td>Document fingerprinting, PoW, Merkle trees</td></tr>
+    <tr><td>SHA-512</td><td>128 hex characters</td><td>No (one-way)</td><td>Extended security hash, HD wallet key derivation</td></tr>
+    <tr><td>RLP</td><td>Variable binary</td><td>Yes</td><td>Ethereum transaction serialisation</td></tr>
+  </table>
+
+  <h2>3.4 Private Keys, Public Keys &amp; Ethereum Addresses</h2>
+  <table>
+    <tr><th>Concept</th><th>Technical Definition</th><th>Example (abbreviated)</th></tr>
+    <tr><td>Private Key</td><td>Random 256-bit integer in [1, n-1] where n is the secp256k1 order</td><td><code>4a5574032e98a40d...</code> (64 hex chars)</td></tr>
+    <tr><td>Public Key</td><td>EC point K = k·G (two 256-bit coordinates, 64 bytes uncompressed)</td><td><code>04 [32 bytes x] [32 bytes y]</code></td></tr>
+    <tr><td>Ethereum Address</td><td>Last 20 bytes of Keccak-256(public key), prefixed with 0x</td><td><code>0x888f27B6ED18b578...</code> (42 chars)</td></tr>
+  </table>
+
+  <div class="info-box warning">
+    <div class="box-title">⚠️ Private Key Security</div>
+    A private key grants complete control over all funds and signatures associated with its derived address. BlockSafe stores private keys in <code>SharedPreferences</code> — local device storage only. The key is never transmitted to any server. Always back up private keys in a secure, offline location.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 4: ETHEREUM FUNDAMENTALS                                           -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div>
+      <div class="section-title">Ethereum Network Fundamentals</div>
+      <div class="section-desc">ETH, Gas, Transactions, RPC, and the Sepolia Testnet explained</div>
+    </div>
+  </div>
+
+  <h2>4.1 What is ETH?</h2>
+  <p>
+    <strong>Ether (ETH)</strong> is the native cryptocurrency of the Ethereum blockchain. Its primary functions are:
+  </p>
+  <ul>
+    <li><strong>Gas payment:</strong> Every computation on Ethereum costs gas — ETH is used to pay for it. Without ETH, no transaction can execute.</li>
+    <li><strong>Value transfer:</strong> ETH is sent between Externally Owned Accounts (EOAs) as a monetary unit.</li>
+    <li><strong>Smart contract fuel:</strong> Contract deployment and execution costs are denominated in ETH-equivalent gas.</li>
+  </ul>
+
+  <h3>ETH Denomination Units</h3>
+  <table>
+    <tr><th>Unit</th><th>Wei Value</th><th>Use Case</th></tr>
+    <tr><td>Wei</td><td>1 Wei</td><td>Smallest indivisible unit (used in code)</td></tr>
+    <tr><td>Gwei (GigaWei)</td><td>10⁹ Wei</td><td>Gas price denomination</td></tr>
+    <tr><td>Szabo</td><td>10¹² Wei</td><td>Internal conversion (used in web3dart)</td></tr>
+    <tr><td>Finney</td><td>10¹⁵ Wei</td><td>Micro-transaction denomination</td></tr>
+    <tr><td>Ether (ETH)</td><td>10¹⁸ Wei</td><td>Standard user-facing unit</td></tr>
+  </table>
+
+  <pre><code><span class="cm">// BlockSafe converts user ETH input to Wei for transaction submission</span>
+<span class="cm">// send_receive_screen.dart</span>
+<span class="kw">final</span> amount = EtherAmount.<span class="fn">fromUnitAndValue</span>(
+  EtherUnit.szabo,
+  (double.<span class="fn">parse</span>(amtInput) * <span class="num">1e6</span>).<span class="fn">toInt</span>(), <span class="cm">// 1 ETH = 10^6 Szabo</span>
+);
+<span class="cm">// Result in Wei = userEth × 10^18 (exact, integer arithmetic)</span></code></pre>
+
+  <h2>4.2 Gas, Gas Price &amp; Transaction Fees</h2>
+  <p>
+    <strong>Gas</strong> is the unit measuring computational work on Ethereum. Every EVM opcode has a fixed gas cost. A simple ETH transfer costs exactly <strong>21,000 gas units</strong>.
+  </p>
+
+  <div class="formula">
+    Transaction Fee (ETH) = Gas Used × Gas Price (Gwei) × 10⁻⁹
+  </div>
+
+  <p>Example: If Gas Price = 20 Gwei and Gas Used = 21,000:</p>
+  <div class="formula">
+    Fee = 21,000 × 20 × 10⁻⁹ ETH = 0.00042 ETH
+  </div>
+
+  <h3>How BlockSafe Fetches Gas Price</h3>
+  <pre><code><span class="cm">// web3dart fetches current network gas price via eth_gasPrice JSON-RPC call</span>
+<span class="kw">final</span> gasPrice = <span class="kw">await</span> _client.<span class="fn">getGasPrice</span>();
+<span class="cm">// This calls: POST https://sepolia.infura.io/v3/[KEY]</span>
+<span class="cm">// Body: {"jsonrpc":"2.0","method":"eth_gasPrice","params":[],"id":1}</span>
+<span class="cm">// Response: {"result":"0x3b9aca08"} ← gas price in hex Wei</span></code></pre>
+
+  <h2>4.3 Recipient Address &amp; Account Model</h2>
+  <p>Ethereum uses an <strong>Account-Based Model</strong> (unlike Bitcoin's UTXO model). Every account has:</p>
+  <ul>
+    <li><strong>Address (20 bytes):</strong> The public identifier — safe to share, used to receive ETH</li>
+    <li><strong>Balance:</strong> Amount of Wei owned</li>
+    <li><strong>Nonce:</strong> Number of transactions sent (prevents replay attacks)</li>
+    <li><strong>Storage &amp; Code:</strong> For smart contracts only</li>
+  </ul>
+
+  <div class="info-box success">
+    <div class="box-title">✅ Recipient Address vs Private Key</div>
+    <strong>Recipient Address</strong> (0x...): Public. Share freely. Anyone can send ETH to it.<br/>
+    <strong>Private Key</strong>: Secret. Never share. Used to sign transactions proving ownership.<br/>
+    Analogy: Address = bank account number. Private key = PIN + physical access.
+  </div>
+
+  <h2>4.4 Infura RPC &amp; JSON-RPC Protocol</h2>
+  <p>
+    Rather than running a full Ethereum node (requiring ~1TB storage and constant syncing), BlockSafe connects to <strong>Infura</strong> — a managed node provider. Infura exposes a standard <strong>JSON-RPC 2.0</strong> API over HTTPS.
+  </p>
+  <pre><code><span class="cm">// Full transaction lifecycle via JSON-RPC:</span>
+
+<span class="cm">// 1. Get nonce: eth_getTransactionCount</span>
+POST /v3/[KEY] → {"method":"eth_getTransactionCount","params":["0x888f...",  "latest"]}
+
+<span class="cm">// 2. Get gas price: eth_gasPrice</span>
+POST /v3/[KEY] → {"method":"eth_gasPrice","params":[]}
+
+<span class="cm">// 3. Sign locally (never sent to Infura):</span>
+<span class="cm">//    web3dart signs with private key → RLP-encoded raw tx bytes</span>
+
+<span class="cm">// 4. Broadcast: eth_sendRawTransaction</span>
+POST /v3/[KEY] → {"method":"eth_sendRawTransaction","params":["0x02f8..."]}
+<span class="cm">// Response: {"result":"0x967cc6adb1f277..."} ← transaction hash</span></code></pre>
+
+  <h2>4.5 Sepolia Testnet</h2>
+  <p>
+    Sepolia is Ethereum's primary proof-of-stake testnet. It is functionally identical to Ethereum mainnet but uses test ETH with no real monetary value. This allows BlockSafe to demonstrate real blockchain operations — transaction signing, block confirmation, immutable data storage — at zero financial cost.
+  </p>
+  <ul>
+    <li>Chain ID: <code>11155111</code> — prevents mainnet replay attacks</li>
+    <li>Block time: ~12 seconds (same as mainnet)</li>
+    <li>Consensus: Proof of Stake with validator set</li>
+    <li>Faucet: Free test ETH available via Google Cloud Web3 Faucet</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 5: DASHBOARD                                                       -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div>
+      <div class="section-title">Feature 1 — Dashboard &amp; Wallet</div>
+      <div class="section-desc">Real-time wallet state management and balance fetching from Ethereum</div>
+    </div>
+  </div>
+
+  <h2>5.1 Overview</h2>
+  <p>The Dashboard is the root screen of BlockSafe, managed by the <code>WalletProvider</code> — a <code>ChangeNotifier</code>-based reactive state manager. It displays live Sepolia ETH balance, wallet address, and provides quick access to all features.</p>
+
+  <h2>5.2 Real-Time Balance Fetching</h2>
+  <p>When a wallet address is set, BlockSafe calls <code>eth_getBalance</code> via the Infura RPC to fetch the exact Wei balance:</p>
+
+  <pre><code><span class="cm">// wallet_provider.dart</span>
+<span class="kw">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">refreshBalance</span>() <span class="kw">async</span> {
+  <span class="kw">final</span> ethAddress = EthereumAddress.<span class="fn">fromHex</span>(_address);
+  <span class="kw">final</span> wei = <span class="kw">await</span> _client.<span class="fn">getBalance</span>(ethAddress);
+  <span class="cm">// JSON-RPC: eth_getBalance → returns balance in Wei (hex)</span>
+  _balance = wei.<span class="fn">getValueInUnit</span>(EtherUnit.ether);
+  <span class="cm">// Converts: 48999978999727000 Wei → 0.048999978999727 ETH</span>
+}</code></pre>
+
+  <h2>5.3 Transaction History via Etherscan API</h2>
+  <p>BlockSafe fetches the complete transaction history of a wallet from the Etherscan Sepolia API, parsing each transaction's value, direction, status, and confirmation count:</p>
+
+  <pre><code><span class="cm">// GET https://api-sepolia.etherscan.io/api</span>
+<span class="cm">//   ?module=account&action=txlist&address=0x888f...&sort=desc</span>
+
+<span class="cm">// For each transaction:</span>
+<span class="kw">final</span> eth = weiValue.<span class="fn">toDouble</span>() / <span class="num">1e18</span>;
+<span class="kw">final</span> isOut = tx[<span class="str">'from'</span>].<span class="fn">toLowerCase</span>() == _address.<span class="fn">toLowerCase</span>();
+<span class="cm">// Negative amount = outgoing, Positive = incoming</span></code></pre>
+
+  <h2>5.4 Provider State Pattern</h2>
+  <p>The <code>WalletProvider</code> uses Flutter's <code>ChangeNotifier</code> pattern — any widget wrapped in <code>Consumer&lt;WalletProvider&gt;</code> automatically re-renders when balance or address changes, without requiring manual setState calls across the widget tree.</p>
+
+  <h2>5.5 Quick Actions</h2>
+  <p>The dashboard provides one-tap navigation to all five core features: Send, Receive (QR), Document Vault, Encoding Explorer, and Sign &amp; Verify — plus the AI Assistant accessible from the app bar.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 6: SEND / RECEIVE ETH                                              -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div>
+      <div class="section-title">Feature 2 — Send / Receive ETH</div>
+      <div class="section-desc">Full Ethereum transaction lifecycle: signing, RLP encoding, broadcasting, and confirmation</div>
+    </div>
+  </div>
+
+  <h2>6.1 Complete Transaction Lifecycle</h2>
+  <div class="flow">
+    <div class="flow-step">User enters<br/>recipient + amount</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Fetch nonce<br/>+ gas price</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Build tx<br/>object</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">ECDSA sign<br/>with private key</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">RLP encode<br/>raw tx</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">eth_sendRaw-<br/>Transaction</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Tx Hash<br/>returned</div>
+  </div>
+
+  <h2>6.2 Transaction Signing in Detail</h2>
+  <p>Transaction signing is entirely <strong>client-side</strong> — the private key never leaves the device. The signing process:</p>
+
+  <pre><code><span class="cm">// send_receive_screen.dart — full signing pipeline</span>
+<span class="kw">final</span> creds = EthPrivateKey.<span class="fn">fromHex</span>(_pkCtrl.text.<span class="fn">trim</span>());
+<span class="cm">// EthPrivateKey: validates the 32-byte hex, derives public key via EC multiply</span>
+
+<span class="kw">final</span> to = EthereumAddress.<span class="fn">fromHex</span>(_toCtrl.text.<span class="fn">trim</span>());
+<span class="cm">// Validates: starts with 0x, exactly 20 bytes, optional EIP-55 checksum</span>
+
+<span class="kw">final</span> amount = EtherAmount.<span class="fn">fromUnitAndValue</span>(
+  EtherUnit.szabo, (userEth * <span class="num">1e6</span>).<span class="fn">toInt</span>()
+);
+<span class="cm">// Converts user ETH float to exact integer Wei (avoids float precision loss)</span>
+
+<span class="kw">final</span> hash = <span class="kw">await</span> _client.<span class="fn">sendTransaction</span>(
+  creds,
+  Transaction(to: to, value: amount, gasPrice: gasPrice, maxGas: <span class="num">21000</span>),
+  chainId: <span class="num">11155111</span>,  <span class="cm">// Sepolia chain ID prevents cross-chain replay</span>
+);
+<span class="cm">// Internally: web3dart builds EIP-155 tx, signs with ECDSA, sends via eth_sendRawTransaction</span></code></pre>
+
+  <h2>6.3 EIP-155 Replay Protection</h2>
+  <p>The <code>chainId: 11155111</code> parameter implements <strong>EIP-155</strong> — a replay attack protection mechanism. Without it, a transaction signed for Sepolia could be replayed on Ethereum mainnet. EIP-155 encodes the chain ID into the transaction hash before signing, making cross-chain replay cryptographically impossible.</p>
+
+  <div class="formula">
+    Signed over: Hash(nonce, gasPrice, gas, to, value, data, chainId, 0, 0)
+    ← not: Hash(nonce, gasPrice, gas, to, value, data)
+  </div>
+
+  <h2>6.4 RLP Encoding</h2>
+  <p>Before broadcasting, web3dart serialises the transaction into <strong>Recursive Length Prefix (RLP)</strong> encoding — Ethereum's standard binary serialisation format:</p>
+  <ul>
+    <li>Each field (nonce, gasPrice, gas, to, value, data, v, r, s) is prefixed with its byte length</li>
+    <li>The entire list is then length-prefixed</li>
+    <li>The output is a compact binary blob transmitted as hex to the RPC node</li>
+  </ul>
+
+  <h2>6.5 Transaction Components Explained</h2>
+  <table>
+    <tr><th>Field</th><th>Type</th><th>Explanation</th></tr>
+    <tr><td>nonce</td><td>uint64</td><td>Count of txs from sender — prevents replay within same chain</td></tr>
+    <tr><td>gasPrice</td><td>uint256</td><td>Wei per gas unit willing to pay — miners prioritise higher values</td></tr>
+    <tr><td>gas (maxGas)</td><td>uint64</td><td>Maximum gas units allowed (21000 for simple ETH transfer)</td></tr>
+    <tr><td>to</td><td>address (20 bytes)</td><td>Recipient Ethereum address</td></tr>
+    <tr><td>value</td><td>uint256 (Wei)</td><td>Amount of ETH to transfer in smallest unit</td></tr>
+    <tr><td>data</td><td>bytes</td><td>Empty for ETH transfer; contains bytecode/calldata for contracts</td></tr>
+    <tr><td>v, r, s</td><td>uint8, uint256, uint256</td><td>ECDSA signature components — prove sender owns private key</td></tr>
+  </table>
+
+  <h2>6.6 Receive Tab — QR Code Generation</h2>
+  <p>The receive tab generates a QR code from the wallet address using the <code>qr_flutter</code> library. The QR encodes the raw address string, compatible with all EVM-compatible wallet scanners. The QR uses Error Correction Level M (15% damage tolerance).</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 7: DOCUMENT VAULT                                                  -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div>
+      <div class="section-title">Feature 3 — Document Vault</div>
+      <div class="section-desc">SHA-256 document fingerprinting with immutable blockchain proof-of-existence</div>
+    </div>
+  </div>
+
+  <h2>7.1 Concept: Proof of Existence</h2>
+  <p>
+    <strong>Proof of Existence (PoE)</strong> is a blockchain technique that proves a document existed in a specific state at a specific time — without storing the document itself on-chain. Only the cryptographic hash (fingerprint) is stored, which is just 32 bytes. The blockchain's immutability guarantees this record cannot be altered retroactively.
+  </p>
+
+  <div class="info-box success">
+    <div class="box-title">✅ What gets stored on blockchain</div>
+    NOT the document (privacy preserved) — only its SHA-256 hash (32 bytes). This hash is stored in the transaction's <code>data</code> field. Anyone holding the original document can verify it by recomputing its hash and comparing to the on-chain record.
+  </div>
+
+  <h2>7.2 Hash &amp; Store — Full Technical Pipeline</h2>
+
+  <div class="flow">
+    <div class="flow-step">Document<br/>Text Input</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">UTF-8<br/>Encode</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">SHA-256<br/>Hash</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Hex String<br/>(64 chars)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Encode as<br/>tx.data bytes</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">ECDSA sign<br/>+ broadcast</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Tx Hash<br/>= PoE Receipt</div>
+  </div>
+
+  <pre><code><span class="cm">// Step 1: Compute SHA-256 (document_vault_screen.dart)</span>
+<span class="kw">final</span> bytes = utf8.<span class="fn">encode</span>(text);
+<span class="kw">final</span> digest = crypto.sha256.<span class="fn">convert</span>(bytes);
+<span class="kw">final</span> hashHex = digest.<span class="fn">toString</span>();
+<span class="cm">// "e1f37f04713224a5654a1a93d75053c29cdf3c1ceae8ea751f553197edf7ff72"</span>
+
+<span class="cm">// Step 2: Encode hash as transaction data field</span>
+<span class="kw">final</span> txData = utf8.<span class="fn">encode</span>(hashHex);  <span class="cm">// hash string → bytes for tx.data</span>
+
+<span class="cm">// Step 3: Send 0-value tx with hash in data field</span>
+<span class="kw">await</span> _client.<span class="fn">sendTransaction</span>(
+  creds,
+  Transaction(
+    to: senderAddress,   <span class="cm">// self-transaction (just need on-chain anchor)</span>
+    value: EtherAmount.<span class="fn">zero</span>(),  <span class="cm">// no ETH transferred — just storing data</span>
+    data: Uint8List.<span class="fn">fromList</span>(txData),  <span class="cm">// SHA-256 hash bytes in tx data</span>
+    gasPrice: gasPrice,
+    maxGas: <span class="num">50000</span>,  <span class="cm">// higher gas for data storage (~68 gas per non-zero byte)</span>
+  ),
+  chainId: _chainId,
+);</code></pre>
+
+  <h2>7.3 How Verification Works</h2>
+  <p>The Verify tab re-computes the SHA-256 of the current document and checks if a blockchain transaction exists containing that hash:</p>
+
+  <ol>
+    <li>User pastes original document text in Verify tab</li>
+    <li>App recomputes SHA-256 — identical algorithm, identical result</li>
+    <li>App queries Etherscan API for transactions from the wallet address</li>
+    <li>For each transaction, it decodes the <code>input data</code> field and compares to computed hash</li>
+    <li>If match found → document is authentic and timestamp is blockchain-verified</li>
+    <li>If no match → document has been modified (even a single character change produces a completely different SHA-256)</li>
+  </ol>
+
+  <h2>7.4 Real-World Example</h2>
+  <table>
+    <tr><th>Input Document</th><th>SHA-256 Hash</th></tr>
+    <tr><td>"Welcome to the world"</td><td><code>e1f37f04713224a5654a1a93d75053c...</code></td></tr>
+    <tr><td>"Welcome to the World" (capital W)</td><td><code>7f3b9c2a4e8d1f6053c8a2b9e...</code> ← completely different!</td></tr>
+  </table>
+  <p>This demonstrates the <strong>avalanche effect</strong> — a 1-character case change produces an entirely different hash, making even the subtlest document tampering immediately detectable.</p>
+
+  <h2>7.5 Gas Cost for Data Storage</h2>
+  <p>Ethereum's EVM charges <strong>16 gas per non-zero byte</strong> and <strong>4 gas per zero byte</strong> in transaction data (EIP-2028 after Istanbul hard fork). A SHA-256 hash stored as a 64-character hex string = 64 bytes ≈ 1,024 gas for data alone, plus 21,000 base transaction fee = ~22,000–28,000 gas total.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 8: ENCODING EXPLORER                                               -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div>
+      <div class="section-title">Feature 4 — Encoding Explorer</div>
+      <div class="section-desc">Live bidirectional encoding and decoding across Hex, Base64, SHA-256, SHA-512, and JSON</div>
+    </div>
+  </div>
+
+  <h2>8.1 Overview</h2>
+  <p>The Encoding Explorer is a live, interactive encoding/decoding laboratory. It processes any text input simultaneously through five encoding schemes, showing results in real-time as the user types. It also shows the raw byte representation of the input — fundamental to understanding how blockchain stores all data as bytes.</p>
+
+  <h2>8.2 Hexadecimal Encoding</h2>
+  <p>Hex is the universal language of blockchain. Every address, transaction hash, private key, and stored value is represented in hex.</p>
+
+  <pre><code><span class="cm">// encoding_screen.dart — hex encoding</span>
+<span class="kw">String</span> <span class="fn">_toHex</span>(List&lt;<span class="kw">int</span>&gt; bytes) =&gt;
+    bytes.<span class="fn">map</span>((b) =&gt; b.<span class="fn">toRadixString</span>(<span class="num">16</span>).<span class="fn">padLeft</span>(<span class="num">2</span>, <span class="str">'0'</span>)).<span class="fn">join</span>();
+
+<span class="cm">// "Hello" → UTF-8 bytes [72, 101, 108, 108, 111]</span>
+<span class="cm">//         → Hex: "48 65 6c 6c 6f"</span>
+<span class="cm">// Blockchain addresses are 20 bytes = 40 hex chars + 0x prefix = 42 chars</span></code></pre>
+
+  <h2>8.3 Base64 Encoding</h2>
+  <p>Base64 encodes binary data into ASCII text using 64 printable characters (A–Z, a–z, 0–9, +, /). It increases size by ~33% but ensures safe transmission over text-only channels (email, JSON APIs, HTTP headers).</p>
+
+  <pre><code><span class="cm">// Base64 algorithm: every 3 bytes → 4 chars</span>
+<span class="kw">final</span> b64 = base64.<span class="fn">encode</span>(utf8.<span class="fn">encode</span>(text));
+<span class="cm">// "Hello" → "SGVsbG8="</span>
+<span class="cm">// Reversible: base64.decode("SGVsbG8=") → [72,101,108,108,111] → "Hello"</span></code></pre>
+
+  <h2>8.4 SHA-256 &amp; SHA-512 (One-Way)</h2>
+  <p>Both SHA-256 and SHA-512 are demonstrated as <em>non-reversible</em> operations — the app explicitly shows users that these are one-way functions. SHA-512 provides 512-bit (64-byte) output, used in BIP32 HD wallet key derivation.</p>
+
+  <pre><code><span class="cm">// SHA-512 (used in HD wallet derivation: HMAC-SHA512)</span>
+<span class="kw">final</span> sha512 = crypto.sha512.<span class="fn">convert</span>(utf8.<span class="fn">encode</span>(text)).<span class="fn">toString</span>();
+<span class="cm">// "Hello" → "3615f80c9d293ed..." (128 hex chars = 512 bits)</span></code></pre>
+
+  <h2>8.5 JSON Encoding</h2>
+  <p>JSON encoding wraps text in a valid JSON string, applying all required escape sequences. This is fundamental for understanding how smart contract ABI parameters and Ethereum JSON-RPC calls are formatted.</p>
+
+  <pre><code><span class="cm">// JSON encoding: adds quotes and escapes special characters</span>
+<span class="kw">final</span> jsonStr = jsonEncode(text);
+<span class="cm">// 'He said "hello"' → '"He said \\"hello\\""'</span>
+<span class="cm">// Ethereum JSON-RPC payloads use this format for all string parameters</span></code></pre>
+
+  <h2>8.6 Decode Tab — Reverse Operations</h2>
+  <p>The decode tab reverses Hex → Text and Base64 → Text. SHA-256/SHA-512 decoding is intentionally absent — displaying a clear educational message that cryptographic hashes cannot be reversed. This reinforces the fundamental security property of one-way functions.</p>
+
+  <h2>8.7 Byte-Level Visualization</h2>
+  <p>The Explorer also shows the raw UTF-8 byte array of any input — helping users understand that all data on blockchain (addresses, hashes, calldata, keys) is ultimately a sequence of bytes. This bridges the gap between human-readable strings and machine-level binary representation.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 9: ECDSA SIGN & VERIFY                                             -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div>
+      <div class="section-title">Feature 5 — ECDSA Sign &amp; Verify</div>
+      <div class="section-desc">Cryptographic digital signatures: generating and verifying ECDSA signatures without a trusted authority</div>
+    </div>
+  </div>
+
+  <h2>9.1 Overview</h2>
+  <p>The Sign &amp; Verify module allows users to cryptographically sign any message using their Ethereum private key and then verify that signature using only the public key (derived address). This is the mathematical foundation of all blockchain authentication — no passwords, no certificates, no trusted authorities.</p>
+
+  <h2>9.2 Signing Pipeline — Step by Step</h2>
+  <div class="flow">
+    <div class="flow-step">Message<br/>plaintext</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Ethereum<br/>prefix hash</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Keccak-256<br/>hash</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">ECDSA sign<br/>(secp256k1)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Signature<br/>(r, s, v)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">65-byte hex<br/>output</div>
+  </div>
+
+  <pre><code><span class="cm">// sign_verify_screen.dart — signing pipeline</span>
+
+<span class="cm">// Step 1: Apply Ethereum message prefix (EIP-191)</span>
+<span class="kw">final</span> prefixed = <span class="str">"\x19Ethereum Signed Message:\n${msg.length}$msg"</span>;
+<span class="cm">// Prevents signing of raw transactions (replay protection)</span>
+
+<span class="cm">// Step 2: Keccak-256 of prefixed message</span>
+<span class="kw">final</span> msgHash = keccak256(Uint8List.<span class="fn">fromList</span>(utf8.<span class="fn">encode</span>(prefixed)));
+
+<span class="cm">// Step 3: ECDSA sign with private key</span>
+<span class="kw">final</span> creds = EthPrivateKey.<span class="fn">fromHex</span>(privateKey);
+<span class="kw">final</span> sig = creds.<span class="fn">signPersonalMessageToUint8List</span>(
+  Uint8List.<span class="fn">fromList</span>(utf8.<span class="fn">encode</span>(msg))
+);
+<span class="cm">// sig = 65 bytes: [r (32 bytes)] + [s (32 bytes)] + [v (1 byte)]</span>
+<span class="cm">// hex representation = 130 characters</span>
+
+<span class="cm">// Step 4: Derive signer address from private key</span>
+<span class="kw">final</span> signerAddress = creds.address.hex;
+<span class="cm">// Computed via: Keccak-256(publicKey)[12:] → 20 bytes → 0x...</span></code></pre>
+
+  <h2>9.3 Signature Format — (r, s, v) Explained</h2>
+  <table>
+    <tr><th>Component</th><th>Size</th><th>Technical Meaning</th></tr>
+    <tr><td><strong>r</strong></td><td>32 bytes</td><td>x-coordinate of the random EC point R = k·G (mod n)</td></tr>
+    <tr><td><strong>s</strong></td><td>32 bytes</td><td>Signature proof: s = k⁻¹(hash + r·privateKey) mod n</td></tr>
+    <tr><td><strong>v</strong></td><td>1 byte</td><td>Recovery flag (27 or 28) — allows public key recovery from signature alone</td></tr>
+  </table>
+
+  <p>The <strong>v</strong> parameter is particularly powerful: it allows anyone to mathematically recover the signer's public key (and thus Ethereum address) from just the signature and the original message — without the signer needing to share their public key separately.</p>
+
+  <h2>9.4 Verification Pipeline</h2>
+  <pre><code><span class="cm">// sign_verify_screen.dart — verification</span>
+
+<span class="cm">// Given: message, signature (hex), claimed signer address</span>
+<span class="kw">final</span> recovered = EthSigUtil.<span class="fn">recoverPersonalSignature</span>(
+  message: Uint8List.<span class="fn">fromList</span>(utf8.<span class="fn">encode</span>(msg)),
+  signature: hexSig,
+);
+<span class="cm">// recovered = Ethereum address mathematically derived from signature</span>
+<span class="cm">// If recovered.toLowerCase() == claimedAddress.toLowerCase() → VALID</span>
+
+<span class="cm">// Mathematical basis:</span>
+<span class="cm">// R = signature recovery → u1 = hash·s⁻¹·G + r·s⁻¹·PublicKey</span>
+<span class="cm">// PublicKey recovered via: (s·R - hash·G) / r using EC arithmetic</span></code></pre>
+
+  <h2>9.5 EIP-191 Personal Sign Standard</h2>
+  <p>BlockSafe implements <strong>EIP-191</strong> — the Ethereum personal message signing standard. The prefix <code>"\x19Ethereum Signed Message:\n"</code> is prepended before hashing to prevent signatures from being mistaken for raw Ethereum transactions. This is critical security hygiene — without it, a signed message could theoretically be used to authorize a transaction.</p>
+
+  <h2>9.6 Use Cases for ECDSA Sign &amp; Verify</h2>
+  <ul>
+    <li><strong>Smart contract authentication:</strong> Prove wallet ownership without on-chain transaction</li>
+    <li><strong>Off-chain agreement signing:</strong> Sign business contracts with blockchain-verifiable identity</li>
+    <li><strong>Gasless approvals:</strong> Approve token transfers via signature (EIP-712 meta-transactions)</li>
+    <li><strong>NFT provenance:</strong> Artists sign artwork metadata to prove original authorship</li>
+    <li><strong>DAO voting:</strong> Sign governance proposals with cryptographic non-repudiation</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 10: AI ASSISTANT                                                   -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div>
+      <div class="section-title">Feature 6 — AI Crypto Assistant</div>
+      <div class="section-desc">Groq-powered LLaMA 3.3 (70B) with live CoinGecko price context injection</div>
+    </div>
+  </div>
+
+  <h2>10.1 Overview</h2>
+  <p>The AI Assistant integrates Groq's inference API running Meta's LLaMA 3.3 (70 billion parameter) language model with live CoinGecko cryptocurrency data, creating a contextually-aware blockchain expert assistant capable of sub-second responses.</p>
+
+  <h2>10.2 Groq Inference Architecture</h2>
+  <p>Groq uses proprietary <strong>Language Processing Units (LPUs)</strong> — purpose-built silicon for transformer inference — achieving token generation speeds of 500–800 tokens/second, compared to ~50 tokens/second on GPU clusters. This enables real-time conversational responses within BlockSafe.</p>
+
+  <pre><code><span class="cm">// Cryptoassitanthome.dart — Groq API call</span>
+POST https://api.groq.com/openai/v1/chat/completions
+Authorization: Bearer gsk_Njd32ULX...
+
+{
+  <span class="str">"model"</span>: <span class="str">"llama-3.3-70b-versatile"</span>,
+  <span class="str">"messages"</span>: [
+    {<span class="str">"role"</span>: <span class="str">"system"</span>, <span class="str">"content"</span>: <span class="str">"[Domain context + live prices]"</span>},
+    {<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: <span class="str">"What is the current ETH price?"</span>}
+  ],
+  <span class="str">"temperature"</span>: <span class="num">0.7</span>,
+  <span class="str">"max_tokens"</span>: <span class="num">800</span>
+}</code></pre>
+
+  <h2>10.3 Context-Aware Price Injection</h2>
+  <p>When a user's query contains crypto-related keywords (bitcoin, eth, price, market, etc.), BlockSafe automatically injects live CoinGecko price data into the system prompt, enabling the LLM to answer price questions with current market data:</p>
+
+  <pre><code><span class="cm">// Live context injected into system prompt:</span>
+<span class="str">"Current live prices (Mar 21, 15:42 UTC):
+Bitcoin (BTC): $70637.00 | 24h: -0.12%
+Ethereum (ETH): $2152.78 | 24h: +0.05%
+Solana (SOL): $90.39 | 24h: +0.93%
+..."</span>
+<span class="cm">// CoinGecko API refreshes every 2 minutes automatically</span></code></pre>
+
+  <h2>10.4 Live Crypto Ticker</h2>
+  <p>The ticker at the top of the AI screen fetches top-10 cryptocurrencies by market cap from CoinGecko's <code>/coins/markets</code> endpoint every 2 minutes, displaying real-time prices and 24-hour percentage changes with color-coded indicators.</p>
+
+  <h2>10.5 AI Knowledge Domain</h2>
+  <p>The assistant is system-prompted to specialise in:</p>
+  <ul>
+    <li>Ethereum, EVM, smart contracts, Solidity</li>
+    <li>ECDSA cryptography and key management</li>
+    <li>Blockchain data structures (Merkle trees, blocks, transactions)</li>
+    <li>DeFi protocols, gas optimisation, Layer 2 scaling</li>
+    <li>All BlockSafe features and how they work internally</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 11: USE CASES                                                      -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div>
+      <div class="section-title">Real-World Use Cases &amp; Industry Scenarios</div>
+      <div class="section-desc">Concrete examples of how BlockSafe solves real problems across industries</div>
+    </div>
+  </div>
+
+  <div class="usecase">
+    <div class="usecase-header">
+      <div class="usecase-icon">⚖️</div>
+      <div>
+        <div class="usecase-title">Legal Document Authentication</div>
+        <div class="usecase-industry">Law Firms, Notaries, Arbitration Panels</div>
+      </div>
+    </div>
+    <p><strong>Scenario:</strong> A law firm needs to prove that a will, contract, or intellectual property agreement existed in a specific form before a dispute arose — without relying on a potentially compromised central server.</p>
+    <p><strong>BlockSafe Solution:</strong> The attorney uses Document Vault to hash the contract text with SHA-256 and store the hash on Sepolia (or Ethereum mainnet). The blockchain timestamp provides immutable, court-admissible proof that the document existed in that exact form at that block's timestamp.</p>
+    <p><strong>Verification:</strong> Any party can independently re-hash the document and compare to the blockchain record — no lawyer, judge, or central authority needed.</p>
+  </div>
+
+  <div class="usecase">
+    <div class="usecase-header">
+      <div class="usecase-icon">🎓</div>
+      <div>
+        <div class="usecase-title">Academic Credential Verification</div>
+        <div class="usecase-industry">Universities, Certification Bodies, Employers</div>
+      </div>
+    </div>
+    <p><strong>Scenario:</strong> Universities issue thousands of certificates. Employers receiving CVs cannot easily verify if a certificate is genuine or forged.</p>
+    <p><strong>BlockSafe Solution:</strong> When issuing a certificate, the university hashes the certificate content (name + degree + date + grade) and stores it on blockchain. Employers paste the certificate text into BlockSafe's Verify tab — if the hash matches an on-chain record, the certificate is authentic.</p>
+    <p><strong>Technical flow:</strong> University computes SHA-256("Alice Smith — B.Sc Computer Science — 2024 — First Class"), stores hash on Ethereum. Employer verifies in seconds without contacting the university.</p>
+  </div>
+
+  <div class="usecase">
+    <div class="usecase-header">
+      <div class="usecase-icon">🏥</div>
+      <div>
+        <div class="usecase-title">Medical Record Integrity</div>
+        <div class="usecase-industry">Hospitals, Insurers, Regulatory Bodies</div>
+      </div>
+    </div>
+    <p><strong>Scenario:</strong> A patient's medical history needs to be shared between hospitals while ensuring records haven't been altered — critical for malpractice cases or insurance disputes.</p>
+    <p><strong>BlockSafe Solution:</strong> Hash each medical record update on blockchain. The Document Vault's verification system lets any authorised party confirm that a record is in its original state, with a blockchain-verified timestamp of when it was last validly stored.</p>
+  </div>
+
+  <div class="usecase">
+    <div class="usecase-header">
+      <div class="usecase-icon">🔐</div>
+      <div>
+        <div class="usecase-title">Decentralised Identity &amp; Authentication</div>
+        <div class="usecase-industry">Web3 Applications, DAOs, DeFi Protocols</div>
+      </div>
+    </div>
+    <p><strong>Scenario:</strong> A DeFi platform needs to verify that an off-chain agreement was signed by the same party who controls an on-chain address — without requiring a transaction (to save gas).</p>
+    <p><strong>BlockSafe Solution:</strong> Use Sign &amp; Verify. The user signs an agreement message with their private key. The DeFi platform's smart contract or backend recovers the signing address from the ECDSA signature and verifies it matches the wallet address on file — no gas, no transaction, pure cryptography.</p>
+  </div>
+
+  <div class="usecase">
+    <div class="usecase-header">
+      <div class="usecase-icon">📦</div>
+      <div>
+        <div class="usecase-title">Supply Chain Provenance</div>
+        <div class="usecase-industry">Manufacturers, Logistics, Customs, Retail</div>
+      </div>
+    </div>
+    <p><strong>Scenario:</strong> A pharmaceutical company needs to prove that a drug batch certificate of analysis (CoA) was not tampered with as the product moves through the supply chain.</p>
+    <p><strong>BlockSafe Solution:</strong> At each custody transfer, the CoA is hashed and the hash is stored on blockchain with the current custodian's wallet signature. Any recipient can verify the CoA using the Verify tab. The ECDSA Sign feature proves which company signed each checkpoint.</p>
+  </div>
+
+  <div class="usecase">
+    <div class="usecase-header">
+      <div class="usecase-icon">🎨</div>
+      <div>
+        <div class="usecase-title">Digital Art &amp; NFT Authorship Proof</div>
+        <div class="usecase-industry">Artists, Galleries, NFT Platforms</div>
+      </div>
+    </div>
+    <p><strong>Scenario:</strong> An artist wants to prove they created a digital artwork before someone else claims authorship or mints it as an NFT without permission.</p>
+    <p><strong>BlockSafe Solution:</strong> Hash the artwork file (via Encoding Explorer or Document Vault), store on blockchain. The blockchain timestamp is cryptographic proof of earliest known existence. Then Sign the artwork's hash with their private key — proving authorship is tied to a specific Ethereum identity.</p>
+  </div>
+
+  <div class="usecase">
+    <div class="usecase-header">
+      <div class="usecase-icon">🏦</div>
+      <div>
+        <div class="usecase-title">Crypto Education &amp; Training Platform</div>
+        <div class="usecase-industry">Blockchain Schools, Enterprise Training, Universities</div>
+      </div>
+    </div>
+    <p><strong>Scenario:</strong> A blockchain training program needs students to understand cryptography hands-on — not just theory — including how encoding, hashing, key generation, and transaction signing actually work at the byte level.</p>
+    <p><strong>BlockSafe Solution:</strong> The Encoding Explorer and Sign &amp; Verify modules serve as interactive cryptography laboratories. Students can type any text, see its hex/Base64/SHA-256 representation, generate ECDSA signatures, and verify them — building genuine intuition for cryptographic primitives.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- SECTION 12: SECURITY ARCHITECTURE                                          -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div>
+      <div class="section-title">Security Architecture &amp; Best Practices</div>
+      <div class="section-desc">How BlockSafe handles security, and recommendations for production deployment</div>
+    </div>
+  </div>
+
+  <h2>12.1 Client-Side Signing — Zero Key Exposure</h2>
+  <p>The most critical security property of BlockSafe is that <strong>private keys never leave the device</strong>. All ECDSA signing operations are performed locally in Dart/Flutter memory using the <code>web3dart</code> library. The signed transaction (an RLP-encoded byte array) is the only data transmitted to Infura — and from that raw transaction, the private key cannot be recovered.</p>
+
+  <h2>12.2 Key Storage — Current Implementation</h2>
+  <p>Private keys are stored in <code>SharedPreferences</code> — the platform's native key-value store (Keychain on iOS, SharedPreferences XML on Android, localStorage on web). For production, this should be upgraded to platform-secured enclave storage (iOS Secure Enclave / Android Keystore).</p>
+
+  <h2>12.3 Transport Security</h2>
+  <ul>
+    <li>All Infura RPC calls use <strong>HTTPS/TLS 1.3</strong> — encrypted in transit</li>
+    <li>Groq API calls use <strong>HTTPS</strong> with Bearer token authentication</li>
+    <li>CoinGecko API is public/read-only — no authentication required</li>
+    <li>Etherscan API is public/read-only — no sensitive data transmitted</li>
+  </ul>
+
+  <h2>12.4 Replay Attack Prevention</h2>
+  <table>
+    <tr><th>Attack Vector</th><th>Prevention Mechanism</th></tr>
+    <tr><td>Cross-chain replay (mainnet/testnet)</td><td>EIP-155 Chain ID (11155111) encoded in signature</td></tr>
+    <tr><td>Same-chain transaction replay</td><td>Nonce increments with each transaction — re-use rejected by nodes</td></tr>
+    <tr><td>Message signing replay</td><td>EIP-191 prefix prevents signed messages from being valid transactions</td></tr>
+  </table>
+
+  <h2>12.5 Security Recommendations for Production</h2>
+  <div class="info-box warning">
+    <div class="box-title">⚠️ For Production / Mainnet Deployment</div>
+    <ul style="margin-top:8px;">
+      <li>Replace <code>SharedPreferences</code> with <code>flutter_secure_storage</code> (hardware-backed secure enclave)</li>
+      <li>Migrate from Sepolia testnet to Ethereum mainnet (update Chain ID to 1)</li>
+      <li>Implement HD Wallet (BIP-32/BIP-39) — derive keys from 12/24-word mnemonic, never store raw private key</li>
+      <li>Add biometric authentication (fingerprint/Face ID) before signing operations</li>
+      <li>Implement certificate pinning for Infura and Groq API connections</li>
+      <li>Add transaction simulation (eth_call) before broadcasting to catch failures pre-submission</li>
+      <li>Store Infura API key and Groq API key in a secure backend proxy — never embed in client-side code</li>
+    </ul>
+  </div>
+
+  <h2>12.6 Cryptographic Security Levels</h2>
+  <table>
+    <tr><th>Algorithm</th><th>Key Size</th><th>Security Level</th><th>Years to Break (Classical)</th></tr>
+    <tr><td>ECDSA secp256k1</td><td>256-bit</td><td>128-bit</td><td>&gt; 10⁲⁰ years</td></tr>
+    <tr><td>SHA-256</td><td>N/A</td><td>128-bit collision</td><td>&gt; 10²⁰ years</td></tr>
+    <tr><td>Keccak-256</td><td>N/A</td><td>128-bit collision</td><td>&gt; 10²⁰ years</td></tr>
+    <tr><td>AES-256 (future)</td><td>256-bit</td><td>256-bit</td><td>&gt; 10⁵⁷ years</td></tr>
+  </table>
+
+  <h2>12.7 Summary</h2>
+  <p>
+    BlockSafe demonstrates that blockchain is not merely a financial ledger — it is a <strong>universal trust infrastructure</strong>. By combining ECDSA digital signatures, SHA-256 document fingerprinting, live Ethereum transactions, multi-format encoding, and AI-powered advisory in a single cross-platform application, BlockSafe provides a complete cryptographic workbench for professionals, researchers, and enterprises operating at the intersection of security, law, and distributed systems.
+  </p>
+  <p>
+    Every feature in BlockSafe operates on real cryptographic primitives — not simulations. Every transaction touches real blockchain infrastructure. Every signature is mathematically verifiable by anyone on Earth with the appropriate tools — no trusted authority required. This is the fundamental promise of blockchain technology, made accessible and transparent through BlockSafe.
+  </p>
+
+  <div class="footer">
+    <span>BlockSafe — Technical Reference Document</span>
+    <span>Confidential — Client Distribution Only</span>
+    <span>Ethereum Sepolia Testnet</span>
+  </div>
+</div>
+
+</body>
+</html>

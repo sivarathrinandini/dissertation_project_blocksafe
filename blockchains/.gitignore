@@ -1,0 +1,18 @@
+# Environment secrets
+blockchains/.env
+*.env
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.lock
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Claude
+.claude/

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "822784376495",
+    "project_id": "blockchain-a9f23",
+    "storage_bucket": "blockchain-a9f23.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:822784376495:android:e7815a43e7394348b91e5a",
+        "android_client_info": {
+          "package_name": "com.blockchain.blockchains"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfNn3Hom9TYLZh1rr2g1gmsVYHIWNfnGg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

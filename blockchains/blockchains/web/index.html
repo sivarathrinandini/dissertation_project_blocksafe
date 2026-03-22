@@ -1,0 +1,52 @@
+<!-- web/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="crypto_wallet">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <title>Crypto Wallet</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<!-- Firebase scripts should go before your Flutter app -->
+<script src="https://www.gstatic.com/firebasejs/10.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.6.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.6.0/firebase-firestore-compat.js"></script>
+
+<script>
+  // Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCfNn3Hom9TYLZh1rr2g1gmsVYHIWNfnGg",
+    authDomain: "blockchain-a9f23.firebaseapp.com",
+    projectId: "blockchain-a9f23",
+    storageBucket: "blockchain-a9f23.appspot.com",
+    messagingSenderId: "822784376495",
+    appId: "1:822784376495:web:e7815a43e7394348b91e5a",
+  };
+
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  console.log("Firebase Initialized:", firebase.app().name);
+</script>
+
+<!-- This script installs service_worker.js to provide PWA functionality -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('flutter-first-frame', function () {
+      navigator.serviceWorker.register('flutter_service_worker.js');
+    });
+  }
+</script>
+
+<script src="main.dart.js" type="application/javascript"></script>
+</body>
+</html>
